@@ -1,0 +1,13 @@
+{
+  "name": "yutnori-multi",
+  "version": "2.0.0",
+  "description": "실시간 멀티플레이(개인전/팀전) & AI 윷놀이 (고스톱 로비 연동)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전통 보드게임 라운지 | 윷놀이 & 고스톱</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263449;
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container { width: 100%; max-width: 820px; }
+    header { text-align: center; margin-bottom: 36px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .game-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+    .icon-box {
+      width: 60px; height: 60px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; margin-bottom: 14px;
+    }
+    .yut-icon { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .gostop-icon { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .game-title { font-size: 24px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #10b981; color: #052e16; }
+    .tag-ext { background: #38bdf8; color: #082f49; }
+    .game-desc { color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .features { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); color: #cbd5e1; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 100%; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #111827;
+    }
+    .cta-gostop { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; }
+    footer { margin-top: 32px; text-align: center; color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">MULTIPLAYER & AI BOARD GAMES</div>
+      <h1>전통 보드게임 라운지</h1>
+      <p class="subtitle">친구와 실시간 멀티플레이하거나 AI와 가볍게 한 판 즐겨보세요.</p>
+    </header>
+
+    <div class="grid">
+      <a class="game-card" href="/yut.html">
+        <div>
+          <div class="icon-box yut-icon">🪵</div>
+          <div class="game-title">윷놀이 <span class="tag">팀전 NEW</span></div>
+          <p class="game-desc">
+            개인전(2~4인)은 물론, 최대 4팀(팀당 3명·총 12인) 팀전과 AI 대전까지 지원하는 정통 윷놀이!
+          </p>
+          <div class="features">
+            <span class="chip">개인전 2~4인</span>
+            <span class="chip">팀전 4팀×3명</span>
+            <span class="chip">AI 대전</span>
+            <span class="chip">빽도 · 낙</span>
+          </div>
+        </div>
+        <div class="cta">윷놀이 입장하기 →</div>
+      </a>
+
+      <a class="game-card" href="https://goostop.onrender.com">
+        <div>
+          <div class="icon-box gostop-icon">🎴</div>
+          <div class="game-title">고스톱 <span class="tag tag-ext">LIVE</span></div>
+          <p class="game-desc">기존에 배포된 실시간 멀티플레이 고스톱 서버로 이동합니다.</p>
+          <div class="features">
+            <span class="chip">실시간 멀티</span>
+            <span class="chip">goostop.onrender.com</span>
+          </div>
+        </div>
+        <div class="cta cta-gostop">고스톱 바로가기 →</div>
+      </a>
+    </div>
+
+    <footer>Render 실시간 서버 · Socket.io 기반</footer>
+  </div>
+</body>
+</html>
