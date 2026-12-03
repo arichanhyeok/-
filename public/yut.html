@@ -222,21 +222,71 @@
 
     .sticks-stage {
       display: flex; align-items: center; justify-content: center; gap: 14px;
-      height: 112px; background: #0f172a; border-radius: 14px;
+      height: 128px;
+      background:
+        radial-gradient(ellipse at 50% 68%, rgba(180, 120, 56, 0.22) 0%, rgba(15, 23, 42, 0.96) 72%),
+        #0f172a;
+      border-radius: 14px;
       margin-bottom: 12px; position: relative; overflow: hidden;
+      perspective: 650px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .sticks-stage::after {
+      content: '';
+      position: absolute;
+      left: 16%; right: 16%; bottom: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      filter: blur(4px);
+      pointer-events: none;
     }
     .stick {
-      width: 24px; height: 82px; border-radius: 10px;
+      width: 22px; height: 80px; border-radius: 10px;
       display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
-      font-size: 11px; font-weight: 900; box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+      font-size: 11px; font-weight: 900;
+      box-shadow: 0 7px 14px rgba(0,0,0,0.48);
+      transform-style: preserve-3d;
+      will-change: transform;
     }
     .stick.flat { background: linear-gradient(180deg, #fef3c7, #e7c99b); color: #78350f; border: 2px solid #d97706; }
     .stick.round { background: linear-gradient(180deg, #9a6b35, #5c3a16); color: #fde68a; border: 2px solid #45270b; }
-    .stick.rolling { animation: rollStick 0.35s ease-in-out; }
-    @keyframes rollStick {
-      0% { transform: translateY(0) rotate(0deg); }
-      40% { transform: translateY(-22px) rotate(160deg); }
-      100% { transform: translateY(0) rotate(360deg); }
+
+    .stick.toss-0 { animation: tossStick0 0.78s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stick.toss-1 { animation: tossStick1 0.84s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stick.toss-2 { animation: tossStick2 0.81s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stick.toss-3 { animation: tossStick3 0.88s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes tossStick0 {
+      0%   { transform: translate3d(-115px, 68px, 60px) rotateX(25deg) rotateZ(-58deg) scale(0.84); opacity: 0.35; }
+      28%  { transform: translate3d(-44px, -24px, 110px) rotateX(190deg) rotateZ(-22deg) scale(1.16); opacity: 1; }
+      62%  { transform: translate3d(12px, 12px, 35px) rotateX(390deg) rotateZ(14deg) scale(1.03); }
+      78%  { transform: translate3d(4px, -11px, 20px) rotateX(352deg) rotateZ(-4deg) scale(1.05); }
+      90%  { transform: translate3d(1px, 3px, 5px) rotateX(364deg) rotateZ(2deg) scale(0.99); }
+      100% { transform: translate3d(0, 0, 0) rotateX(360deg) rotateZ(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes tossStick1 {
+      0%   { transform: translate3d(-92px, 74px, 50px) rotateX(-30deg) rotateZ(-42deg) scale(0.84); opacity: 0.35; }
+      30%  { transform: translate3d(-26px, -30px, 120px) rotateX(220deg) rotateZ(-10deg) scale(1.18); opacity: 1; }
+      64%  { transform: translate3d(8px, 14px, 30px) rotateX(410deg) rotateZ(18deg) scale(1.03); }
+      80%  { transform: translate3d(2px, -9px, 15px) rotateX(355deg) rotateZ(-3deg) scale(1.04); }
+      91%  { transform: translate3d(0, 2px, 4px) rotateX(363deg) rotateZ(1deg) scale(0.99); }
+      100% { transform: translate3d(0, 0, 0) rotateX(360deg) rotateZ(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes tossStick2 {
+      0%   { transform: translate3d(-74px, 72px, 55px) rotateX(35deg) rotateZ(-34deg) scale(0.84); opacity: 0.35; }
+      27%  { transform: translate3d(-12px, -26px, 115px) rotateX(-210deg) rotateZ(12deg) scale(1.17); opacity: 1; }
+      63%  { transform: translate3d(-6px, 13px, 32px) rotateX(-395deg) rotateZ(-16deg) scale(1.03); }
+      79%  { transform: translate3d(-2px, -10px, 16px) rotateX(-354deg) rotateZ(4deg) scale(1.04); }
+      90%  { transform: translate3d(0, 2px, 4px) rotateX(-362deg) rotateZ(-1deg) scale(0.99); }
+      100% { transform: translate3d(0, 0, 0) rotateX(-360deg) rotateZ(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes tossStick3 {
+      0%   { transform: translate3d(-55px, 76px, 45px) rotateX(-20deg) rotateZ(-26deg) scale(0.84); opacity: 0.35; }
+      32%  { transform: translate3d(14px, -28px, 125px) rotateX(240deg) rotateZ(24deg) scale(1.19); opacity: 1; }
+      65%  { transform: translate3d(-10px, 14px, 28px) rotateX(425deg) rotateZ(-12deg) scale(1.03); }
+      81%  { transform: translate3d(-3px, -8px, 14px) rotateX(356deg) rotateZ(3deg) scale(1.04); }
+      91%  { transform: translate3d(-1px, 2px, 4px) rotateX(362deg) rotateZ(-1deg) scale(0.99); }
+      100% { transform: translate3d(0, 0, 0) rotateX(360deg) rotateZ(0deg) scale(1); opacity: 1; }
     }
     .throw-result-label {
       position: absolute; right: 12px; top: 10px;
@@ -834,7 +884,7 @@
       const sticks = throwInfo?.sticks || [0, 1, 0, 1];
       const label = throwInfo ? `${throwInfo.playerName}: ${throwInfo.name}` : '';
       stage.innerHTML = sticks.map((isFlat, i) => `
-        <div class="stick ${isFlat ? 'flat' : 'round'} ${animate ? 'rolling' : ''}">
+        <div class="stick ${isFlat ? 'flat' : 'round'} ${animate ? `toss-${i}` : ''}">
           ${isFlat ? (i === 0 && state?.options?.enableBackdo ? '<span>빽</span>' : '<span>✕</span><span>✕</span>') : ''}
         </div>
       `).join('') + `<div id="throwResultLabel" class="throw-result-label">${escapeHtml(label)}</div>`;
